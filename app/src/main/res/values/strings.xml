@@ -1,4 +1,4 @@
 <resources>
     <string name="app_name">HTTP 点按器</string>
-    <string name="accessibility_description">接收带令牌的局域网 HTTP 坐标请求，并在屏幕上执行一次点击。</string>
+    <string name="accessibility_description">接收局域网 HTTP 坐标请求，并在屏幕上执行一次点击。</string>
 </resources>

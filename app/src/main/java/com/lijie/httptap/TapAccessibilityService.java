@@ -90,9 +90,8 @@ public class TapAccessibilityService extends AccessibilityService {
 
         int width = getResources().getDisplayMetrics().widthPixels;
         int height = getResources().getDisplayMetrics().heightPixels;
-        String token = getSharedPreferences("server", MODE_PRIVATE).getString("token", "");
         try {
-            TapRequest request = TapRequest.parse(parts[1], token, width, height);
+            TapRequest request = TapRequest.parse(parts[1], width, height);
             boolean clicked = tap(request.x, request.y);
             respond(socket, clicked ? 200 : 500, clicked
                     ? "{\"ok\":true}" : "{\"ok\":false,\"error\":\"点击未完成\"}");

@@ -19,7 +19,6 @@ import android.widget.TextView;
 import java.net.Inet4Address;
 import java.net.NetworkInterface;
 import java.util.Collections;
-import java.util.UUID;
 
 public class MainActivity extends Activity {
     private TextView status;
@@ -28,12 +27,6 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
-        String token = getSharedPreferences("server", MODE_PRIVATE).getString("token", null);
-        if (token == null) {
-            token = UUID.randomUUID().toString().replace("-", "").substring(0, 12);
-            getSharedPreferences("server", MODE_PRIVATE).edit().putString("token", token).apply();
-        }
-
         LinearLayout page = new LinearLayout(this);
         page.setOrientation(LinearLayout.VERTICAL);
         page.setPadding(dp(24), dp(32), dp(24), dp(24));
@@ -63,17 +56,16 @@ public class MainActivity extends Activity {
         if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
             requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 1);
         }
-        updateUi(token);
+        updateUi();
     }
 
     @Override
     protected void onResume() {
         super.onResume();
-        String token = getSharedPreferences("server", MODE_PRIVATE).getString("token", "");
-        updateUi(token);
+        updateUi();
     }
 
-    private void updateUi(String token) {
+    private void updateUi() {
         String enabledServices = Settings.Secure.getString(getContentResolver(), Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES);
         ComponentName expected = new ComponentName(this, TapAccessibilityService.class);
         boolean enabled = false;
@@ -83,7 +75,7 @@ public class MainActivity extends Activity {
             }
         }
         status.setText(enabled ? "状态：运行中" : "状态：等待开启无障碍权限");
-        String url = "http://" + localIp() + ":8765/tap?x=500&y=800&token=" + token;
+        String url = "http://" + localIp() + ":8765/tap?x=500&y=800";
         command.setText("调用示例：\n\ncurl '" + url + "'");
     }
 
