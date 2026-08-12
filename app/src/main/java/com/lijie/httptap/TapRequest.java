@@ -14,10 +14,10 @@ final class TapRequest {
         this.y = y;
     }
 
-    static TapRequest parse(String requestTarget, String expectedToken, int width, int height) {
+    static TapRequest parse(String requestTarget, int width, int height) {
         int separator = requestTarget.indexOf('?');
         if (separator < 0 || !"/tap".equals(requestTarget.substring(0, separator))) {
-            throw new IllegalArgumentException("路径或令牌错误");
+            throw new IllegalArgumentException("路径错误");
         }
         Map<String, String> query = new HashMap<>();
         for (String item : requestTarget.substring(separator + 1).split("&")) {
@@ -26,7 +26,6 @@ final class TapRequest {
                 query.put(decode(pair[0]), decode(pair[1]));
             }
         }
-        if (!expectedToken.equals(query.get("token"))) throw new IllegalArgumentException("路径或令牌错误");
         int x;
         int y;
         try {
